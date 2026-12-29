@@ -1,0 +1,295 @@
+:root {
+  font: clamp(16px, 2.17svh, 20px)/1.55 "Be Vietnam Pro", sans-serif;
+  color: #48443f;
+  --wine: #85251e;
+  --gold: #bd7833;
+  --paper: linear-gradient(#fffdf6, #fff9ec);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, p { margin: 0; }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1.45rem 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background-color: #74241f;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 17px, #ffc47808 18px, transparent 20px),
+    radial-gradient(ellipse at 8% 22%, #ee965825, transparent 60%),
+    radial-gradient(ellipse at 92% 94%, #d765312d, transparent 56%),
+    linear-gradient(135deg, #802e25, #6f201d 47%, #651e19 85%);
+}
+main { width: min(28.125rem, 92vw); }
+button, input, a { font: inherit; color: inherit; }
+button, a {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+:focus-visible { outline: 3px solid #884022; outline-offset: 4px; }
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.badge {
+  width: fit-content;
+  margin: 0 auto 1rem;
+  padding: .23rem 1rem;
+  border: 1px solid #e8ba62a6;
+  border-radius: 2rem;
+  background: #f9c96024;
+  color: #fff0a7;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px #601b13;
+}
+.badge::before, .badge::after { content: "✦"; margin: 0 .28em; }
+.card, dialog {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid #ffe2aa;
+  border-radius: 1.5rem;
+  box-shadow: 0 1.2rem 2.3rem -.5rem #36080580, 0 2px 5px #48100b30;
+}
+.card { padding: 2.3rem 2.55rem 2.5rem; }
+.frame {
+  position: absolute;
+  inset: .72rem;
+  border: .1rem solid #9c4d393d;
+  border-radius: 1rem;
+  pointer-events: none;
+}
+.frame i {
+  position: absolute;
+  width: .5rem;
+  height: .5rem;
+  border: .125rem solid var(--gold);
+  border-radius: .1rem;
+}
+.frame i:nth-child(odd) { left: -.27rem; }
+.frame i:nth-child(even) { right: -.27rem; }
+.frame i:nth-child(-n+2) { top: -.27rem; }
+.frame i:nth-child(n+3) { bottom: -.27rem; }
+.coin {
+  width: 4.5rem;
+  aspect-ratio: 1;
+  border: .25rem solid transparent;
+  border-radius: 50%;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  color: #ffefa3;
+  background: linear-gradient(135deg,#ac3024,#74221f) padding-box,
+              linear-gradient(125deg,#fff6c2,#f9d978 55%,#fff5b3) border-box;
+  box-shadow: 0 .4rem .7rem -.25rem #82351d33, inset 0 0 0 1px #842219;
+}
+.coin::before, .coin::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 34%;
+  aspect-ratio: 1;
+  border: .17rem solid;
+  border-radius: 50%;
+}
+.coin::after { width: 8%; border-radius: .1rem; border-width: .14rem; }
+h1, h2 {
+  font: 700 1.65rem/1.35 "Playfair Display", Georgia, serif;
+  color: var(--wine);
+}
+h1 { margin-top: .72rem; text-transform: uppercase; }
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .72rem;
+  margin: 1.15rem auto 1.85rem;
+}
+.ornament::before, .ornament::after {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: #e7bb72;
+}
+.ornament span {
+  width: .38rem;
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  background: conic-gradient(var(--gold) 25%, #da9d56 0 50%, var(--gold) 0 75%, #da9d56 0);
+  position: relative;
+}
+.ornament span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 43%, #fff 43% 57%, transparent 57%),
+              linear-gradient(transparent 43%, #fff 43% 57%, transparent 57%);
+}
+.intro { font-size: .94rem; line-height: 1.7; margin: 0 auto 1.5rem; text-wrap: balance; }
+strong { color: var(--wine); }
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  line-height: 1.45;
+  transition: transform .18s, box-shadow .18s, filter .18s;
+}
+.primary {
+  width: 100%;
+  min-height: 3.6rem;
+  padding: .65rem .4rem;
+  color: #fff7d4;
+  border-color: #9c2a21;
+  background: linear-gradient(105deg, #a32d23, #be392d 50%, #a52e24);
+  box-shadow: 0 .6rem 1rem -.45rem #84251866, inset 0 1px #ffb38230;
+}
+.primary .icon { color: #ffeda0; }
+#draw { font-size: 1.1rem; }
+#hint:not(:empty) {
+  margin: .9rem auto 0;
+  font-size: .75rem;
+  color: #74695e;
+  text-wrap: balance;
+}
+.share { border-top: 1px solid #ebdec7; margin-top: 1.45rem; padding-top: 1rem; }
+.secondary {
+  margin: auto;
+  padding: .5rem 1rem;
+  background: linear-gradient(#fff3b9,#faedaa);
+  color: #663514;
+  border-radius: .72rem;
+  border-color: #efcb78;
+  font-size: .75rem;
+  font-weight: 600;
+}
+@media (hover:hover) {
+  .button:not(:disabled):hover { transform: translateY(-2px); filter: brightness(1.05); }
+  .close:hover, #copy:hover { color: #c14524; }
+}
+.button:not(:disabled):active { transform: scale(.98); }
+footer {
+  margin-top: 1.2rem;
+  color: #edc885;
+  font-size: .76rem;
+  font-weight: 600;
+}
+
+/* Lời chúc và mã QR */
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  width: min(24rem, 92vw);
+  padding: 2.3rem 1.7rem 1.6rem;
+  color: #554037;
+  font-size: .9rem;
+  max-height: 92svh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #320805ae; backdrop-filter: blur(4px); }
+.close {
+  position: absolute;
+  top: .45rem;
+  right: .45rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  color: #8b5139;
+}
+dialog .coin { width: 3.8rem; }
+dialog .ornament { margin: .95rem auto; }
+dialog .primary { min-height: 2.9rem; border-radius: .8rem; }
+#number {
+  text-transform: uppercase;
+  color: #935117;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  margin: 1rem 0 .25rem;
+}
+#wish { line-height: 1.75; text-wrap: pretty; }
+.voucher {
+  border: 1px dashed #c5944e;
+  border-radius: .8rem;
+  margin: 1.25rem auto;
+  background: #fff1c886;
+  padding: .8rem;
+  color: #88431e;
+  font-size: .8rem;
+}
+.voucher p:first-child, #copy { display: flex; align-items: center; justify-content: center; gap: .5em; }
+#copy { margin: .25rem auto 0; color: var(--wine); font-size: 1.25rem; font-weight: 700; }
+#copy .icon { width: .85em; height: .85em; }
+#code { user-select: all; overflow-wrap: anywhere; }
+#qr-info { margin-top: .8rem; }
+#qr-image { display: block; width: min(15rem, 100%); margin: 1rem auto .6rem; }
+#destination { font-size: .78rem; overflow-wrap: anywhere; margin-bottom: 1rem; }
+#url-form { margin-top: 1.2rem; font-size: .8rem; }
+input {
+  display: block;
+  border: 1px solid #b78053;
+  border-radius: .6rem;
+  padding: .6rem;
+  width: 100%;
+  margin: .4rem auto .9rem;
+  font-size: max(1rem, 16px);
+}
+#qr-error:not(:empty) { margin-top: .75rem; color: var(--wine); }
+
+@media (min-width: 650px) and (orientation: portrait) {
+  :root { font-size: clamp(18px, min(2.88vw, 2.19svh), 32px); }
+}
+@media (max-width: 530px) {
+  :root { font-size: clamp(14px, 3.95vw, 16px); }
+  .card { padding: 2.5rem 1.65rem; }
+  .primary { font-size: .93rem; min-height: 3.85rem; gap: .4em; }
+  .badge { font-size: .8rem; margin-bottom: 1.3rem; }
+  h1 { font-size: 1.68rem; margin-top: 1rem; }
+  .ornament { margin: 1.2rem auto 1.6rem; }
+  .intro { font-size: .96rem; margin-bottom: 1.5rem; text-wrap: balance; }
+  .secondary { min-height: 3rem; font-size: .82rem; }
+  .share { padding-top: 1.25rem; }
+  footer { margin-top: 1.5rem; font-size: .82rem; }
+}
+@media (max-width: 360px) {
+  .card { padding-inline: 1.3rem; }
+  .primary { font-size: .88rem; }
+  .secondary { padding-inline: .5rem; }
+  h1 { font-size: 1.52rem; }
+}
+@media (max-height: 700px) {
+  body { padding: .9rem 0; }
+  .card { padding-block: 1.8rem; }
+  .coin { width: 3.8rem; }
+  .ornament { margin: .8rem auto 1rem; }
+  footer, .share { margin-top: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: reveal .3s ease-out; }
+  #draw:enabled { animation: reveal .35s ease-out; }
+  @keyframes reveal {
+    from { opacity: .4; transform: translateY(8px) scale(.97); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

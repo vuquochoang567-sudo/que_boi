@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#79271f">
+  <title>Gieo quẻ đầu năm</title>
+  <link rel="icon" href="assets/icons/gift.svg">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/icons.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="assets/qrcode.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <p class="badge">Sự kiện bốc quẻ may mắn</p>
+    <section class="card" aria-labelledby="title">
+      <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="coin" aria-hidden="true"></div>
+      <h1 id="title">Gieo quẻ đầu năm</h1>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <p class="intro" id="intro" role="status">Nhấn <strong>Theo dõi</strong> trên Facebook rồi quay lại đây để nhận lời chúc đầu năm nhé!</p>
+      <a class="button primary" id="fanpage" rel="noreferrer">
+        <i class="icon external" aria-hidden="true"></i>
+        <span>Mở Fanpage trên Facebook</span>
+      </a>
+      <button id="draw" class="button primary" type="button" hidden disabled>
+        <i class="icon gift" aria-hidden="true"></i>
+        <span>Xem lời chúc</span>
+      </button>
+      <p id="hint" role="status"></p>
+      <div class="share">
+        <button type="button" class="button secondary" id="show-qr">
+          <i class="icon grid" aria-hidden="true"></i>
+          Xem / Tạo mã QR cho trang này
+        </button>
+      </div>
+      <noscript>Vui lòng bật JavaScript để tham gia gieo quẻ.</noscript>
+    </section>
+    <footer>© <span id="year"></span> <span id="company"></span></footer>
+  </main>
+
+  <dialog aria-labelledby="wish-title" id="result">
+    <form method="dialog"><button class="close" aria-label="Đóng"><i class="icon" aria-hidden="true"></i></button></form>
+    <div class="coin" aria-hidden="true"></div>
+    <p id="number"></p>
+    <h2 id="wish-title"></h2>
+    <div class="ornament" aria-hidden="true"><span></span></div>
+    <p id="wish"></p>
+    <div class="voucher">
+      <p><i class="icon gift" aria-hidden="true"></i>Mã quà tặng</p>
+      <button type="button" id="copy" aria-label="Sao chép mã quà tặng">
+        <span id="code"></span><i class="icon" aria-hidden="true"></i>
+      </button>
+      <p role="status" id="copy-status"></p>
+    </div>
+    <form method="dialog"><button class="button primary">Đóng lời chúc</button></form>
+  </dialog>
+
+  <dialog aria-labelledby="qr-title" id="qr">
+    <form method="dialog"><button class="close" aria-label="Đóng"><i class="icon" aria-hidden="true"></i></button></form>
+    <h2 id="qr-title">Mã QR gieo quẻ</h2>
+    <p id="qr-info"></p>
+    <form id="url-form" hidden>
+      <label for="url">Địa chỉ trang gieo quẻ</label>
+      <input type="url" id="url" placeholder="https://" required enterkeyhint="go">
+      <button class="button secondary">Tạo mã QR</button>
+    </form>
+    <div id="qr-preview" hidden>
+      <canvas id="qr-image" role="img" aria-label="Mã QR mở trang gieo quẻ"></canvas>
+      <p id="destination"></p>
+      <a id="download" class="button primary" download="gieo-que-dau-nam.png">
+        <i class="icon" aria-hidden="true"></i>Tải mã QR (PNG)
+      </a>
+    </div>
+    <p id="qr-error" role="alert"></p>
+  </dialog>
+</body>
+</html>

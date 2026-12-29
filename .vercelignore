@@ -1,0 +1,12 @@
+.github/
+.git/
+.gitignore
+README.md
+*.cmd
+*.py
+*.png
+*.zip
+*.log
+__pycache__/
+node_modules/
+.env*
