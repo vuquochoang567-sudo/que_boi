@@ -1,8 +1,9 @@
-.vercel/
+.vercel
 .github/modernize/
 node_modules/
 __pycache__/
 .env*
 *.zip
 *.png
+!QR-DRVIET.png
 *.log

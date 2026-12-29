@@ -1,5 +1,7 @@
 # Gieo quẻ đầu năm
 
+[Mở trang sự kiện](https://que-boi-drviet.vercel.app/) · [Tạo mã QR](https://que-boi-drviet.vercel.app/?tao-qr=1) · [Ảnh QR để in](./QR-DRVIET.png)
+
 ## Trải nghiệm của khách
 
 1. Khách quét QR để mở trang gieo quẻ. Sau 1,5 giây, trang tự chuyển đến Fanpage DRVIET. Nếu trình duyệt chặn, khách bấm **Mở Fanpage trên Facebook**.
