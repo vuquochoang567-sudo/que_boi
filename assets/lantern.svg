@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 280 370">
+<defs>
+  <linearGradient id="gold" x2=".2" y2="1">
+    <stop stop-color="#fff1a7"/><stop offset=".6" stop-color="#f6bd54"/><stop offset="1" stop-color="#d87926"/>
+  </linearGradient>
+  <radialGradient id="lamp" cy=".6">
+    <stop stop-color="#ffb335"/><stop offset=".45" stop-color="#f6491d"/><stop offset="1" stop-color="#b71912"/>
+  </radialGradient>
+  <path id="petal" fill="url(#gold)" d="M0 2Q-22-17-5-23Q0-27 6-23Q21-16 0 2"/>
+  <g id="mai">
+    <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(72)"/><use xlink:href="#petal" transform="rotate(144)"/>
+    <use xlink:href="#petal" transform="rotate(216)"/><use xlink:href="#petal" transform="rotate(288)"/>
+    <circle r="6" fill="#df5622"/><circle r="3" fill="#fff3a6"/>
+  </g>
+  <g id="lantern">
+    <path stroke="#f1b24c" stroke-width="2" d="M0-260V0M0 90V125"/>
+    <rect x="-21" y="-9" width="42" height="112" rx="5" fill="url(#gold)" stroke="#ac311d" stroke-width="3"/>
+    <ellipse rx="50" ry="49" cy="47" fill="url(#lamp)" stroke="#ffcd69" stroke-width="2"/>
+    <g fill="none" stroke="#ffce69" stroke-width="1.7">
+      <ellipse rx="35" ry="48" cy="47"/><ellipse rx="16" ry="49" cy="47"/>
+    </g>
+    <path d="M0 24L23 47L0 70L-23 47Z" stroke="#ffe799" stroke-width="2" fill="#bc2315"/>
+    <use xlink:href="#mai" transform="translate(0 47) scale(.58)"/>
+    <circle cy="113" r="5" fill="url(#gold)"/>
+    <path d="M-4 120H4L9 172L2 169L0 176L-8 172Z" fill="#f84722"/>
+    <path d="M-5 122H5" stroke-width="4" stroke="#ffca5d"/>
+    <path stroke="#ffd368" d="M0 125V172M3 125L6 164M-3 125L-5 164"/>
+  </g>
+</defs>
+<use xlink:href="#lantern" transform="translate(193 84) scale(.53)"/>
+<use xlink:href="#lantern" transform="translate(83 148) scale(1.05)"/>
+<g fill="#54151b" stroke="#e69832" stroke-width="1.2">
+  <path d="M-3 22Q60 54 96 38L180-3H195L132 36L239 20L257 22L127 45Q99 53 55 58L93 98L145 115L93 107L62 82L-4 62Z"/>
+  <path d="M59 52L31 93L25 151L19 98L33 48Z"/>
+</g>
+<use xlink:href="#mai" transform="translate(39 59) rotate(15) scale(1.35)"/>
+<use xlink:href="#mai" transform="translate(83 42) scale(.65)"/>
+<use xlink:href="#mai" transform="translate(93 100) rotate(10) scale(.72)"/>
+<use xlink:href="#mai" transform="translate(143 32) rotate(26)"/>
+<use xlink:href="#mai" transform="translate(187 16) scale(.64)"/>
+<use xlink:href="#mai" transform="translate(19 126) scale(.6)"/>
+<use xlink:href="#mai" transform="translate(228 24) scale(.45)"/>
+<g fill="url(#gold)">
+  <path d="M90 43Q104 6 130 9Q114 37 90 43M50 78Q37 106 57 123Q67 96 50 78M139 43Q177 31 189 62Q165 63 139 43"/>
+  <circle cx="145" cy="115" r="5"/><circle cx="255" cy="20" r="6"/>
+</g>
+</svg>

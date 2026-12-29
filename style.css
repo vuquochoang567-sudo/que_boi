@@ -170,7 +170,6 @@ strong { color: var(--wine); }
   color: #74695e;
   text-wrap: balance;
 }
-.share { border-top: 1px solid #ebdec7; margin-top: 1.45rem; padding-top: 1rem; }
 .secondary {
   margin: auto;
   padding: .5rem 1rem;
@@ -266,7 +265,6 @@ input {
   .ornament { margin: 1.2rem auto 1.6rem; }
   .intro { font-size: .96rem; margin-bottom: 1.5rem; text-wrap: balance; }
   .secondary { min-height: 3rem; font-size: .82rem; }
-  .share { padding-top: 1.25rem; }
   footer { margin-top: 1.5rem; font-size: .82rem; }
 }
 @media (max-width: 360px) {
@@ -280,7 +278,7 @@ input {
   .card { padding-block: 1.8rem; }
   .coin { width: 3.8rem; }
   .ornament { margin: .8rem auto 1rem; }
-  footer, .share { margin-top: 1rem; }
+  footer { margin-top: 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   dialog[open] { animation: reveal .3s ease-out; }

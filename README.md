@@ -1,10 +1,10 @@
 # Gieo quẻ đầu năm
 
-[Mở trang sự kiện](https://que-boi-drviet.vercel.app/) · [Tạo mã QR](https://que-boi-drviet.vercel.app/?tao-qr=1) · [Ảnh QR để in](./QR-DRVIET.png)
+[Mở trang sự kiện](https://que-boi-drviet.vercel.app/) · [Xem thử màn chào](https://que-boi-drviet.vercel.app/?chao=1) · [Tạo mã QR](https://que-boi-drviet.vercel.app/?tao-qr=1) · [Ảnh QR để in](./QR-DRVIET.png)
 
 ## Trải nghiệm của khách
 
-1. Khách quét QR để mở trang gieo quẻ. Sau 1,5 giây, trang tự chuyển đến Fanpage DRVIET. Nếu trình duyệt chặn, khách bấm **Mở Fanpage trên Facebook**.
+1. Khách quét QR và thấy dê vàng chạy qua cùng lời chào trong 3,6 giây. Khách có thể bấm **Bỏ qua**. Tiếp theo, nút **Mở Fanpage trên Facebook** xuất hiện và trang tự chuyển đến Fanpage sau 1,5 giây. Nếu trình duyệt chặn, khách bấm nút này.
 2. Khách nhấn **Theo dõi**. Nếu Facebook mở trong trình duyệt, khách bấm **Quay lại**. Nếu điện thoại mở ứng dụng Facebook, khách chuyển về tab trình duyệt ban đầu.
 3. Nút **Xem lời chúc** xuất hiện khi khách quay lại. Lần bấm đầu tiên sẽ chọn ngẫu nhiên một trong 30 lời chúc cùng mã quà tặng.
 4. Nút đổi thành **Xem lại lời chúc**. Khi tải lại trang hoặc quét lại QR bằng cùng trình duyệt, khách xem được quẻ cũ mà không phải mở lại Fanpage.
@@ -13,7 +13,7 @@ Quẻ được lưu theo sự kiện trên trình duyệt. Đổi trình duyệt
 
 Trang ghi nhận việc rời đi và quay lại sau khi mở Fanpage. Website không xác minh lượt theo dõi. Trạng thái đã quay lại được giữ trong phiên của tab để tránh chuyển hướng lặp khi tải lại.
 
-Mở trực tiếp `index.html` trên máy để xem giao diện và thử nút mở thủ công. Dùng địa chỉ HTTP hoặc HTTPS để thử chuyển hướng tự động.
+Thêm `?chao=1` để xem thử hoạt cảnh dù đã lưu quẻ. Chế độ xem thử không tự chuyển sang Facebook. Thiết bị bật giảm chuyển động sẽ hiện hình tĩnh trong 1,5 giây. Nút tạo mã QR đã được gỡ khỏi trang khách. Đường dẫn riêng `?tao-qr=1` vẫn dùng để tải mã in.
 
 ## Quét thử bằng điện thoại
 

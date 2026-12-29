@@ -9,12 +9,30 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/icons.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/welcome.css">
   <script defer src="config.js"></script>
   <script defer src="assets/qrcode.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
-  <main>
+  <section id="welcome" aria-labelledby="greeting" hidden>
+    <div class="sky" aria-hidden="true"></div>
+    <div class="festoon left" aria-hidden="true"></div>
+    <div class="festoon right" aria-hidden="true"></div>
+    <div class="greeting">
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <h2 id="greeting">Chào mừng bạn <span>đến xem bói</span></h2>
+    </div>
+    <div class="hills" aria-hidden="true"></div>
+    <div class="track" aria-hidden="true">
+      <div class="runner">
+        <img src="assets/golden-goat.svg" width="360" height="260" alt="" fetchpriority="high">
+      </div>
+    </div>
+    <button id="skip" type="button">Bỏ qua</button>
+  </section>
+  <noscript>Vui lòng bật JavaScript để tham gia gieo quẻ.</noscript>
+  <main hidden>
     <p class="badge">Sự kiện bốc quẻ may mắn</p>
     <section class="card" aria-labelledby="title">
       <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -31,13 +49,6 @@
         <span>Xem lời chúc</span>
       </button>
       <p id="hint" role="status"></p>
-      <div class="share">
-        <button type="button" class="button secondary" id="show-qr">
-          <i class="icon grid" aria-hidden="true"></i>
-          Xem / Tạo mã QR cho trang này
-        </button>
-      </div>
-      <noscript>Vui lòng bật JavaScript để tham gia gieo quẻ.</noscript>
     </section>
     <footer>© <span id="year"></span> <span id="company"></span></footer>
   </main>

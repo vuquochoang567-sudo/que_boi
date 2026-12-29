@@ -1,0 +1,172 @@
+#welcome {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  color: #ffe59a;
+  background:
+    radial-gradient(ellipse 67% 60% at 50% 76%, #ffad37 0%, #ed5b1d 28%, transparent 77%),
+    radial-gradient(ellipse at 50% 44%, #c02815 4%, #92131a 58%, #590916);
+  --goat: min(62vw, 45svh, 470px);
+}
+
+#welcome::before, #welcome::after, .sky, .hills, .festoon { position: absolute; pointer-events: none; }
+#welcome::before {
+  content: "";
+  inset: 0;
+  background: repeating-conic-gradient(from -3deg at 50% 80%, #ffd46813 0deg, transparent 5deg, transparent 10deg);
+  mask-image: linear-gradient(transparent, #000 70%);
+}
+#welcome::after {
+  content: "";
+  width: min(120vw, 68svh);
+  aspect-ratio: 1;
+  bottom: 21%;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  border: 1px solid #ffda745c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px #ffc5591f, 0 0 0 10px #ffe49147, inset 0 0 55px #ffc44d70;
+  background: linear-gradient(#ffbd401f, #ffc4385e);
+  z-index: -1;
+}
+.sky {
+  inset: -20% 0 0;
+  opacity: .7;
+  background-image:
+    radial-gradient(ellipse at 30% 23%, #ffe491 1px, transparent 1.8px),
+    radial-gradient(ellipse at 85% 66%, #ffe491 1.3px, transparent 2px),
+    radial-gradient(ellipse at 20% 50%, #ffbf4ac9 2px, transparent 3px);
+  background-size: 166px 229px, 229px 155px, 293px 289px;
+}
+.festoon {
+  top: -1%;
+  width: min(34vw, 40svh, 345px);
+  aspect-ratio: 280/370;
+  background: url(./lantern.svg) top center / contain no-repeat;
+  filter: drop-shadow(0 .45rem .75rem #61101655);
+}
+.festoon.left { left: -2%; }
+.festoon.right { right: -2%; transform: scaleX(-1); }
+.hills {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 54%;
+  width: max(100%, 87svh);
+  background: url(./hills.svg) center / 100% 100% no-repeat;
+}
+.greeting {
+  position: absolute;
+  width: 100%;
+  top: 28%;
+  transform: translateY(-50%);
+  z-index: 1;
+  text-shadow: 0 .06em .14em #6f0917;
+}
+#greeting {
+  color: #fff1bb;
+  font: 700 min(9.1vw, 7.4svh, 86px)/1.25 "Playfair Display", Georgia, serif;
+}
+#greeting span {
+  display: block;
+  font-size: 1.25em;
+  color: #ffda70;
+  margin-top: .04em;
+}
+.greeting .ornament { margin: 0 auto min(2.25svh, 1.2rem); }
+.greeting .ornament span { background: #ffdc78; width: .55rem; }
+.greeting .ornament::before { background: linear-gradient(90deg, transparent, #ffda79); }
+.greeting .ornament::after { background: linear-gradient(90deg, #ffda79, transparent); }
+.track {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: 21%;
+  height: 0;
+}
+.runner {
+  width: var(--goat);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -91%);
+}
+.runner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 .3rem .2rem #8a220a4d);
+}
+.runner::before {
+  content: "";
+  position: absolute;
+  bottom: 4%;
+  left: 12%;
+  width: 70%;
+  height: 8%;
+  background: radial-gradient(ellipse, #54031299, transparent 68%);
+}
+.runner::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  bottom: 9%;
+  width: .34rem;
+  height: .34rem;
+  background: #fffbb7;
+  transform: rotate(45deg);
+  box-shadow: -.6rem .9rem .05rem #fff793, -1.3rem 1rem 0 #ffb735, -2.6rem 1.6rem .06rem #ffe77a, -2.3rem 2.7rem .08rem #ffd967;
+}
+#skip {
+  position: absolute;
+  bottom: max(6%, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 44px;
+  padding: .65rem 1.45rem;
+  border: 1px solid #fdd58980;
+  border-radius: 2rem;
+  color: #ffedbd;
+  font-size: max(.8rem, 14px);
+  background: #640e16a6;
+}
+#skip:focus-visible { outline-color: #ffeeb6; }
+#skip:hover { background: #a72b1f; }
+@media (prefers-reduced-motion:no-preference) {
+  #welcome { animation: curtain var(--duration) both; }
+  .greeting { animation: greet .65s ease-out both; }
+  .sky { animation: drift var(--duration) linear both; }
+  .runner { animation: run-across var(--duration) cubic-bezier(.18,.38,.82,.62) both; }
+  .runner::after { animation: dust .26s linear infinite; }
+  main:not([hidden]) { animation: reveal .3s ease-out; }
+}
+@keyframes run-across {
+  from { transform: translate(calc(-50vw - 100%), -91%); }
+  to { transform: translate(50vw, -91%); }
+}
+@keyframes greet {
+  from { opacity: 0; transform: translateY(-38%); }
+}
+@keyframes curtain {
+  0%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes drift {
+  from { transform: translate(0, 12%); }
+  to { transform: translate(-1%, 0); }
+}
+@keyframes dust {
+  from { opacity: 1; transform: translate(0, 0) rotate(45deg) scale(.9); }
+  to { opacity: 0; transform: translate(-2rem, -.35rem) rotate(45deg) scale(.6); }
+}
+@media (max-aspect-ratio: 3/4) {
+  .hills { width: 140%; height: 48%; }
+  .track { bottom: 18.7%; }
+  .greeting { top: 33%; }
+  #welcome::after { bottom: 22%; }
+}
+@media (max-height: 500px) {
+  #skip { bottom: 1%; padding: .3rem 1.25rem; }
+  .greeting { top: 25%; }
+}

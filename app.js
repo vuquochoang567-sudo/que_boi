@@ -4,7 +4,11 @@ const byId = id => document.getElementById(id);
 const fanpage = byId("fanpage");
 const draw = byId("draw");
 const hint = byId("hint");
-const qrMode = new URLSearchParams(location.search).get("tao-qr") === "1";
+const welcome = byId("welcome");
+const main = document.querySelector("main");
+const params = new URLSearchParams(location.search);
+const qrMode = params.get("tao-qr") === "1";
+const welcomePreview = params.get("chao") === "1";
 const sessionKey = "gieo-que:" + eventConfig.facebook + location.pathname;
 const resultKey = "loi-chuc:" + eventConfig.eventId;
 
@@ -97,9 +101,32 @@ function leavePage(event) {
   remember("away");
 }
 
+let welcomeTimer;
+
+function finishWelcome() {
+  clearTimeout(welcomeTimer);
+  welcome.hidden = true;
+  main.hidden = false;
+  showPage();
+}
+
+byId("skip").addEventListener("click", () => {
+  finishWelcome();
+  (draw.hidden ? fanpage : draw).focus({ preventScroll: true });
+});
+
 function showPage() {
-  if (document.hidden) return;
+  if (document.hidden || !welcome.hidden) return;
   result ??= loadResult();
+  // Màn chào chỉ chạy trước khi mở Fanpage, không chen vào lúc quay lại.
+  if (main.hidden && !qrMode && step !== "away" && (welcomePreview || (!step && !result))) {
+    const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1500 : 3600;
+    welcome.style.setProperty("--duration", duration + "ms");
+    welcome.hidden = false;
+    welcomeTimer = setTimeout(finishWelcome, duration);
+    return;
+  }
+  main.hidden = false;
   if (result) {
     clearTimeout(redirectTimer);
     clearTimeout(fallbackTimer);
@@ -117,7 +144,7 @@ function showPage() {
     draw.disabled = false;
     return;
   }
-  if (step || qrMode || location.protocol === "file:") return;
+  if (step || qrMode || welcomePreview || location.protocol === "file:") return;
   hint.textContent = "Trang sẽ tự mở Facebook trong giây lát…";
   clearTimeout(redirectTimer);
   // Chờ trang tải xong để thao tác Quay lại có thể khôi phục trang gieo quẻ.
@@ -222,15 +249,12 @@ function showQR(address) {
 }
 
 function openQRDialog() {
-  if (!qrMode && step !== "ready") manualOpen();
   const page = new URL(location.href);
   page.hash = "";
   page.search = "";
   showQR(eventConfig.publicUrl || (page.protocol === "file:" ? "" : page.href));
   byId("qr").showModal();
 }
-
-byId("show-qr").addEventListener("click", openQRDialog);
 
 byId("url-form").addEventListener("submit", event => {
   event.preventDefault();

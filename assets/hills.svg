@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 380" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="hills" x2="0" y2="1">
+      <stop stop-color="#c53c1e"/><stop offset="1" stop-color="#7d131b"/>
+    </linearGradient>
+    <linearGradient id="ground" x2="0" y2="1">
+      <stop stop-color="#b03218"/><stop offset=".12" stop-color="#8c1719"/><stop offset="1" stop-color="#4b0a15"/>
+    </linearGradient>
+    <pattern id="fan" width="72" height="38" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#ffb74b" stroke-width="1">
+        <path id="wave" d="M-36 38a36 36 0 0 1 72 0M-30 38a30 30 0 0 1 60 0M-24 38a24 24 0 0 1 48 0M-18 38a18 18 0 0 1 36 0M-12 38a12 12 0 0 1 24 0"/>
+        <use xlink:href="#wave" x="72"/>
+        <use xlink:href="#wave" x="36" y="19" fill="#720f14"/>
+        <use xlink:href="#wave" x="36" y="-19"/>
+      </g>
+    </pattern>
+    <g id="cloud" fill="none" stroke="#ffb64e" stroke-width="2" stroke-linecap="round">
+      <path d="M0 30H146C185 30 179-3 159-3C145-3 141 17 156 17C165 17 164 6 159 7M28 20H102C74-7 139-34 140 7M105 11Q113-8 126 6M193 22H234M-32 37H98"/>
+    </g>
+  </defs>
+  <g opacity=".6">
+    <use xlink:href="#cloud" transform="translate(77 48)"/>
+    <use xlink:href="#cloud" transform="translate(1123 26) scale(-1 1)"/>
+  </g>
+  <path fill="url(#hills)" stroke="#ee9140" stroke-width="1.3" d="M-5 66Q46 18 130 90T324 124Q390 78 463 142T688 156L777 119Q810 98 870 113Q915 118 1000 72T1205 50V382H-5Z"/>
+  <path fill="#981e17" stroke="#ed8534" stroke-width="2" d="M-5 103Q120 76 199 144T432 174Q575 143 688 185T911 152Q1015 76 1205 110V382H-5Z"/>
+  <path fill="#7d1015" d="M-5 134Q84 121 212 195T526 215Q803 228 940 176T1205 145V382H-5Z"/>
+  <g opacity=".65">
+    <use xlink:href="#cloud" transform="translate(344 157) scale(-1.3 1.3)"/>
+    <use xlink:href="#cloud" transform="translate(856 138) scale(1.3)"/>
+  </g>
+  <path id="floor" d="M-5 241Q600 224 1205 241V382H-5Z" fill="url(#ground)" stroke="#ffc35f" stroke-width="2"/>
+  <path d="M-5 250Q600 233 1205 250" fill="none" stroke="#ef8827" stroke-width="1.5"/>
+  <use xlink:href="#floor" fill="url(#fan)" opacity=".12"/>
+  <path d="M0 259Q600 240 1200 259V380H0Z" fill="url(#fan)" opacity=".12"/>
+</svg>
