@@ -102,9 +102,11 @@ function leavePage(event) {
 }
 
 let welcomeTimer;
+let stopFireworks;
 
 function finishWelcome() {
   clearTimeout(welcomeTimer);
+  stopFireworks?.();
   welcome.hidden = true;
   main.hidden = false;
   showPage();
@@ -120,10 +122,12 @@ function showPage() {
   result ??= loadResult();
   // Màn chào chỉ chạy trước khi mở Fanpage, không chen vào lúc quay lại.
   if (main.hidden && !qrMode && step !== "away" && (welcomePreview || (!step && !result))) {
-    const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1500 : 3600;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reducedMotion ? 1500 : 3600;
     welcome.style.setProperty("--duration", duration + "ms");
     welcome.hidden = false;
     welcomeTimer = setTimeout(finishWelcome, duration);
+    if (!reducedMotion) stopFireworks = playFireworks(byId("fireworks"), duration);
     return;
   }
   main.hidden = false;

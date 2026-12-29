@@ -4,7 +4,7 @@
 
 ## Trải nghiệm của khách
 
-1. Khách quét QR và thấy dê vàng chạy qua cùng lời chào trong 3,6 giây. Khách có thể bấm **Bỏ qua**. Tiếp theo, nút **Mở Fanpage trên Facebook** xuất hiện và trang tự chuyển đến Fanpage sau 1,5 giây. Nếu trình duyệt chặn, khách bấm nút này.
+1. Khách quét QR và thấy dê vàng chạy qua dưới màn pháo bông cùng lời chào trong 3,6 giây. Khách có thể bấm **Bỏ qua**. Tiếp theo, nút **Mở Fanpage trên Facebook** xuất hiện và trang tự chuyển đến Fanpage sau 1,5 giây. Nếu trình duyệt chặn, khách bấm nút này.
 2. Khách nhấn **Theo dõi**. Nếu Facebook mở trong trình duyệt, khách bấm **Quay lại**. Nếu điện thoại mở ứng dụng Facebook, khách chuyển về tab trình duyệt ban đầu.
 3. Nút **Xem lời chúc** xuất hiện khi khách quay lại. Lần bấm đầu tiên sẽ chọn ngẫu nhiên một trong 30 lời chúc cùng mã quà tặng.
 4. Nút đổi thành **Xem lại lời chúc**. Khi tải lại trang hoặc quét lại QR bằng cùng trình duyệt, khách xem được quẻ cũ mà không phải mở lại Fanpage.
