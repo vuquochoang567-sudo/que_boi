@@ -9,69 +9,40 @@ const main = document.querySelector("main");
 const params = new URLSearchParams(location.search);
 const qrMode = params.get("tao-qr") === "1";
 const welcomePreview = params.get("chao") === "1";
-const sessionKey = "gieo-que:" + eventConfig.facebook + location.pathname;
-const resultKey = "loi-chuc:" + eventConfig.eventId;
+const navigation = performance.getEntriesByType("navigation")[0]?.type;
+const visitKey = "gieo-que:" + eventConfig.eventId;
+// Chỉ khôi phục lượt đang xem khi tải lại hoặc quay lại từ Facebook.
+const visit = navigation === "reload" || navigation === "back_forward"
+  ? history.state?.[visitKey] : null;
+let step = visit?.step;
+let result = visit?.result;
 
 byId("year").textContent = new Date().getFullYear();
 byId("company").textContent = eventConfig.company;
 document.title += " | " + eventConfig.company;
 fanpage.href = eventConfig.facebook;
 
-// Lưu cả nội dung để quẻ đã nhận vẫn giữ nguyên khi danh sách được chỉnh sửa.
-let result;
-
-function loadResult() {
-  for (const storage of ["localStorage", "sessionStorage"]) {
-    try {
-      const saved = JSON.parse(window[storage].getItem(resultKey));
-      if (saved && ["number", "title", "message", "code"].every(key => typeof saved[key] === "string")) {
-        return saved;
-      }
-    } catch {
-      // Bỏ qua dữ liệu lỗi hoặc bộ nhớ bị trình duyệt chặn.
-    }
-  }
-}
-
 function drawOnce() {
   const index = Math.floor(Math.random() * wishes.length);
   const number = String(index + 1).padStart(2, "0");
   const [title, message] = wishes[index];
   const code = eventConfig.giftCode.replace("{so}", number);
-  const first = { number, title, message, code };
-  for (const storage of ["localStorage", "sessionStorage"]) {
-    try {
-      window[storage].setItem(resultKey, JSON.stringify(first));
-      break;
-    } catch {
-      // Nếu cả hai bộ nhớ đều bị chặn, giữ quẻ trong trang đang mở.
-    }
-  }
-  return first;
+  return { number, title, message, code };
 }
 
 // Ghi nhận việc rời trang và quay lại, không xác minh lượt theo dõi.
-let step = history.state?.[sessionKey];
 let redirectTimer;
 let fallbackTimer;
-
-try {
-  if (sessionStorage.getItem(sessionKey) === "ready") step = "ready";
-} catch {
-  // Một số trình duyệt trong ứng dụng chặn sessionStorage.
-}
 
 function remember(value) {
   step = value;
   try {
-    history.replaceState({ ...history.state, [sessionKey]: value }, "");
+    // Phân biệt tab đã gieo với URL in trên QR để máy quét mở lại trang từ đầu.
+    const url = new URL(location.href);
+    if (result && url.protocol !== "file:") url.searchParams.set("da-gieo", "1");
+    history.replaceState({ ...history.state, [visitKey]: { step, result } }, "", url);
   } catch {
-    // Trình duyệt có thể đã đưa trang vào bộ nhớ đệm khi pagehide chạy.
-  }
-  try {
-    if (value === "ready") sessionStorage.setItem(sessionKey, value);
-  } catch {
-    // Vẫn dùng được trạng thái của trang trong bộ nhớ.
+    // Nếu trình duyệt không cho cập nhật lịch sử, giữ lượt trong trang đang mở.
   }
 }
 
@@ -119,7 +90,6 @@ byId("skip").addEventListener("click", () => {
 
 function showPage() {
   if (document.hidden || !welcome.hidden) return;
-  result ??= loadResult();
   // Màn chào chỉ chạy trước khi mở Fanpage, không chen vào lúc quay lại.
   if (main.hidden && !qrMode && step !== "away" && (welcomePreview || (!step && !result))) {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -131,11 +101,6 @@ function showPage() {
     return;
   }
   main.hidden = false;
-  if (result) {
-    clearTimeout(redirectTimer);
-    clearTimeout(fallbackTimer);
-    step = "ready";
-  }
   if (step === "away") remember("ready");
   if (step === "ready") {
     fanpage.hidden = true;
@@ -171,7 +136,10 @@ document.addEventListener("visibilitychange", event => {
 
 draw.addEventListener("click", () => {
   if (draw.disabled) return;
-  result ??= loadResult() ?? drawOnce();
+  if (!result) {
+    result = drawOnce();
+    remember("ready");
+  }
   showPage();
   byId("number").textContent = "Quẻ số " + result.number;
   byId("wish-title").textContent = result.title;
@@ -265,7 +233,6 @@ byId("url-form").addEventListener("submit", event => {
   showQR(byId("url").value.trim());
 });
 
-const navigation = performance.getEntriesByType("navigation")[0]?.type;
 if (step === "opening" || step === "away" || step === "delayed") {
   // Khi không có bộ nhớ đệm, phân biệt thao tác Quay lại và tải lại trang.
   if (navigation === "back_forward") remember("away");

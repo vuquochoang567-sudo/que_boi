@@ -7,11 +7,10 @@
 1. Khách quét QR và thấy dê vàng chạy qua dưới màn pháo bông cùng lời chào trong 3,6 giây. Khách có thể bấm **Bỏ qua**. Tiếp theo, nút **Mở Fanpage trên Facebook** xuất hiện và trang tự chuyển đến Fanpage sau 1,5 giây. Nếu trình duyệt chặn, khách bấm nút này.
 2. Khách nhấn **Theo dõi**. Nếu Facebook mở trong trình duyệt, khách bấm **Quay lại**. Nếu điện thoại mở ứng dụng Facebook, khách chuyển về tab trình duyệt ban đầu.
 3. Nút **Xem lời chúc** xuất hiện khi khách quay lại. Lần bấm đầu tiên sẽ chọn ngẫu nhiên một trong 30 lời chúc cùng mã quà tặng.
-4. Nút đổi thành **Xem lại lời chúc**. Khi tải lại trang hoặc quét lại QR bằng cùng trình duyệt, khách xem được quẻ cũ mà không phải mở lại Fanpage.
+4. Nút đổi thành **Xem lại lời chúc**. Bấm lại hoặc tải lại trang trong cùng lượt sẽ giữ nguyên số quẻ, lời chúc và mã quà tặng.
+5. Mỗi lần mở lại đường dẫn từ mã QR, kể cả trên cùng điện thoại, khách bắt đầu từ màn chào, vào Fanpage và bốc ngẫu nhiên một lần nữa. Hai lượt độc lập có thể tình cờ trùng quẻ.
 
-Quẻ được lưu theo sự kiện trên trình duyệt. Đổi trình duyệt, đổi thiết bị hoặc xóa dữ liệu trang có thể cho kết quả mới. Nếu trình duyệt chặn lưu trữ, quẻ chỉ được giữ trong phiên hoặc trang đang mở.
-
-Trang ghi nhận việc rời đi và quay lại sau khi mở Fanpage. Website không xác minh lượt theo dõi. Trạng thái đã quay lại được giữ trong phiên của tab để tránh chuyển hướng lặp khi tải lại.
+Trang lưu trạng thái và kết quả trong mục lịch sử của từng lượt mở. Việc quay lại từ Facebook không bắt đầu lượt mới. Website không xác minh lượt theo dõi.
 
 Thêm `?chao=1` để xem thử hoạt cảnh dù đã lưu quẻ. Chế độ xem thử không tự chuyển sang Facebook. Thiết bị bật giảm chuyển động sẽ hiện hình tĩnh trong 1,5 giây. Nút tạo mã QR đã được gỡ khỏi trang khách. Đường dẫn riêng `?tao-qr=1` vẫn dùng để tải mã in.
 
@@ -19,7 +18,7 @@ Thêm `?chao=1` để xem thử hoạt cảnh dù đã lưu quẻ. Chế độ x
 
 1. Kết nối điện thoại và máy Windows vào cùng một mạng Wi-Fi tin cậy.
 2. Nhấp đúp `Xem-thu-WiFi.cmd` trên máy có Python 3. Giữ cửa sổ này mở khi thử. Trình duyệt sẽ tự mở mã QR ở địa chỉ có đuôi `?tao-qr=1`.
-3. Quét mã bằng camera điện thoại rồi thử các bước ở trên. Để thử lại từ đầu, dùng một phiên duyệt riêng tư mới.
+3. Quét mã bằng camera điện thoại rồi thử các bước ở trên. Quét lại cùng mã để bắt đầu lượt mới.
 4. Dùng Ctrl+C để dừng máy chủ khi thử xong.
 
 Nếu địa chỉ máy thay đổi, lấy mã mới trên trang vừa mở. Mạng khách có thể chặn kết nối giữa các thiết bị. Mã thử chỉ dùng trong mạng nội bộ, không dùng để in cho sự kiện.
@@ -28,7 +27,7 @@ Nếu địa chỉ máy thay đổi, lấy mã mới trên trang vừa mở. M�
 
 Sửa `config.js` trước khi phát hành.
 
-- `eventId` xác định sự kiện. Chỉ đổi giá trị này khi muốn khách có thể nhận quẻ mới.
+- `eventId` phân biệt các sự kiện trong lịch sử trình duyệt.
 - `company` là tên công ty hiển thị cuối trang.
 - `facebook` là Fanpage dùng cho cả chuyển hướng tự động và nút mở thủ công.
 - `giftCode` là mã quà mẫu. Có thể đặt một mã chung hoặc dùng `{so}` để ghép số quẻ từ 01 đến 30. Các mã được dùng chung cho mọi khách nhận cùng quẻ. Trang chưa quản lý lượt đổi quà hoặc phát mã dùng một lần.
