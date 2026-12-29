@@ -4,7 +4,7 @@
 
 ## Trải nghiệm của khách
 
-1. Khách quét QR và thấy dê vàng chạy qua dưới màn pháo bông cùng lời chào trong 3,6 giây. Khách có thể bấm **Bỏ qua**. Tiếp theo, nút **Mở Fanpage trên Facebook** xuất hiện và trang tự chuyển đến Fanpage sau 1,5 giây. Nếu trình duyệt chặn, khách bấm nút này.
+1. Khách quét QR và thấy dê vàng chạy qua dưới màn pháo bông cùng lời chào trong 3,6 giây. Khi hoạt cảnh kết thúc hoặc khách bấm **Bỏ qua**, trang chờ khách bấm **Mở Fanpage trên Facebook**.
 2. Khách nhấn **Theo dõi**. Nếu Facebook mở trong trình duyệt, khách bấm **Quay lại**. Nếu điện thoại mở ứng dụng Facebook, khách chuyển về tab trình duyệt ban đầu.
 3. Nút **Xem lời chúc** xuất hiện khi khách quay lại. Lần bấm đầu tiên sẽ chọn ngẫu nhiên một trong 30 lời chúc cùng mã quà tặng.
 4. Nút đổi thành **Xem lại lời chúc**. Bấm lại hoặc tải lại trang trong cùng lượt sẽ giữ nguyên số quẻ, lời chúc và mã quà tặng.
@@ -29,7 +29,7 @@ Sửa `config.js` trước khi phát hành.
 
 - `eventId` phân biệt các sự kiện trong lịch sử trình duyệt.
 - `company` là tên công ty hiển thị cuối trang.
-- `facebook` là Fanpage dùng cho cả chuyển hướng tự động và nút mở thủ công.
+- `facebook` là địa chỉ Fanpage được mở khi khách bấm nút.
 - `giftCode` là mã quà mẫu. Có thể đặt một mã chung hoặc dùng `{so}` để ghép số quẻ từ 01 đến 30. Các mã được dùng chung cho mọi khách nhận cùng quẻ. Trang chưa quản lý lượt đổi quà hoặc phát mã dùng một lần.
 - `wishes` chứa các cặp tiêu đề và lời chúc. Thay đổi danh sách hoặc mã quà không làm thay đổi quẻ đã lưu.
 - `publicUrl` mặc định để trống. Khi mở trên web, QR dùng địa chỉ trang hiện tại, bỏ phần truy vấn và phần sau dấu #. Nếu cần một địa chỉ cố định, đặt đường dẫn HTTPS đầy đủ vào đây.

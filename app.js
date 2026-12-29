@@ -31,7 +31,6 @@ function drawOnce() {
 }
 
 // Ghi nhận việc rời trang và quay lại, không xác minh lượt theo dõi.
-let redirectTimer;
 let fallbackTimer;
 
 function remember(value) {
@@ -47,14 +46,12 @@ function remember(value) {
 }
 
 function manualOpen(value = "manual") {
-  clearTimeout(redirectTimer);
   clearTimeout(fallbackTimer);
   remember(value);
   hint.textContent = "Nếu Facebook chưa mở, hãy nhấn nút phía trên.";
 }
 
 function opening() {
-  clearTimeout(redirectTimer);
   clearTimeout(fallbackTimer);
   remember("opening");
   hint.textContent = "Đang mở Facebook…";
@@ -65,7 +62,6 @@ function opening() {
 fanpage.addEventListener("click", opening);
 
 function leavePage(event) {
-  clearTimeout(redirectTimer);
   // Mạng chậm có thể hoàn tất chuyển trang sau khi đã hiện gợi ý mở thủ công.
   if (step !== "opening" && !(step === "delayed" && event.type === "pagehide")) return;
   clearTimeout(fallbackTimer);
@@ -111,20 +107,7 @@ function showPage() {
       : "Mời bạn gieo một quẻ để nhận lời chúc đầu năm và mã quà tặng từ " + eventConfig.company + "!";
     draw.hidden = false;
     draw.disabled = false;
-    return;
   }
-  if (step || qrMode || welcomePreview || location.protocol === "file:") return;
-  hint.textContent = "Trang sẽ tự mở Facebook trong giây lát…";
-  clearTimeout(redirectTimer);
-  // Chờ trang tải xong để thao tác Quay lại có thể khôi phục trang gieo quẻ.
-  redirectTimer = setTimeout(() => {
-    opening();
-    try {
-      location.assign(fanpage.href);
-    } catch {
-      manualOpen();
-    }
-  }, 1500);
 }
 
 window.addEventListener("pagehide", leavePage);
