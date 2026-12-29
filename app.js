@@ -6,11 +6,45 @@ const draw = byId("draw");
 const hint = byId("hint");
 const qrMode = new URLSearchParams(location.search).get("tao-qr") === "1";
 const sessionKey = "gieo-que:" + eventConfig.facebook + location.pathname;
+const resultKey = "loi-chuc:" + eventConfig.eventId;
 
 byId("year").textContent = new Date().getFullYear();
 byId("company").textContent = eventConfig.company;
 document.title += " | " + eventConfig.company;
 fanpage.href = eventConfig.facebook;
+
+// Lưu cả nội dung để quẻ đã nhận vẫn giữ nguyên khi danh sách được chỉnh sửa.
+let result;
+
+function loadResult() {
+  for (const storage of ["localStorage", "sessionStorage"]) {
+    try {
+      const saved = JSON.parse(window[storage].getItem(resultKey));
+      if (saved && ["number", "title", "message", "code"].every(key => typeof saved[key] === "string")) {
+        return saved;
+      }
+    } catch {
+      // Bỏ qua dữ liệu lỗi hoặc bộ nhớ bị trình duyệt chặn.
+    }
+  }
+}
+
+function drawOnce() {
+  const index = Math.floor(Math.random() * wishes.length);
+  const number = String(index + 1).padStart(2, "0");
+  const [title, message] = wishes[index];
+  const code = eventConfig.giftCode.replace("{so}", number);
+  const first = { number, title, message, code };
+  for (const storage of ["localStorage", "sessionStorage"]) {
+    try {
+      window[storage].setItem(resultKey, JSON.stringify(first));
+      break;
+    } catch {
+      // Nếu cả hai bộ nhớ đều bị chặn, giữ quẻ trong trang đang mở.
+    }
+  }
+  return first;
+}
 
 // Ghi nhận việc rời trang và quay lại, không xác minh lượt theo dõi.
 let step = history.state?.[sessionKey];
@@ -65,11 +99,20 @@ function leavePage(event) {
 
 function showPage() {
   if (document.hidden) return;
+  result ??= loadResult();
+  if (result) {
+    clearTimeout(redirectTimer);
+    clearTimeout(fallbackTimer);
+    step = "ready";
+  }
   if (step === "away") remember("ready");
   if (step === "ready") {
     fanpage.hidden = true;
     hint.textContent = "";
-    byId("intro").textContent = "Mời bạn gieo một quẻ để nhận lời chúc đầu năm và mã quà tặng từ " + eventConfig.company + "!";
+    draw.querySelector("span").textContent = result ? "Xem lại lời chúc" : "Xem lời chúc";
+    byId("intro").textContent = result
+      ? "Bạn đã nhận quẻ số " + result.number + ". Mời bạn xem lại lời chúc và mã quà tặng nhé!"
+      : "Mời bạn gieo một quẻ để nhận lời chúc đầu năm và mã quà tặng từ " + eventConfig.company + "!";
     draw.hidden = false;
     draw.disabled = false;
     return;
@@ -97,13 +140,12 @@ document.addEventListener("visibilitychange", event => {
 
 draw.addEventListener("click", () => {
   if (draw.disabled) return;
-  const index = Math.floor(Math.random() * wishes.length);
-  const number = String(index + 1).padStart(2, "0");
-  const [title, message] = wishes[index];
-  byId("number").textContent = "Quẻ số " + number;
-  byId("wish-title").textContent = title;
-  byId("wish").textContent = message;
-  byId("code").textContent = eventConfig.giftCode.replace("{so}", number);
+  result ??= loadResult() ?? drawOnce();
+  showPage();
+  byId("number").textContent = "Quẻ số " + result.number;
+  byId("wish-title").textContent = result.title;
+  byId("wish").textContent = result.message;
+  byId("code").textContent = result.code;
   byId("copy-status").textContent = "";
   byId("result").showModal();
 });

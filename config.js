@@ -1,5 +1,7 @@
 // Chỉnh tên, đường dẫn và mã quà theo chương trình thực tế của công ty.
 const eventConfig = {
+  // Đổi mã này khi bắt đầu sự kiện mới để khách được gieo quẻ lại.
+  eventId: "drviet-gieo-que-01",
   company: "Dụng cụ Y khoa DRVIET",
   facebook: "https://www.facebook.com/dungcuykhoadrviet",
   // Để trống để tạo QR theo địa chỉ trang đang mở.
